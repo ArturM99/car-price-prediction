@@ -16,7 +16,7 @@ The service predicts the **price category** of a used car (`price_category`) bas
 │   ├── pipeline.py          # training and best-model selection
 │   ├── cars_pipe.pkl        # trained model (created by pipeline.py)
 │   └── Data/
-│       └── ***.csv     # source data (not included in the repo, see below)
+│       └── car_listings.csv     # source data (not included in the repo, see below)
 └── requirements.txt
 ```
 
