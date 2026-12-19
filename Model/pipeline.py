@@ -12,7 +12,7 @@ from sklearn.svm import SVC
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 
-df = pd.read_csv('data/homework.csv')
+df = pd.read_csv('data/car_listings.csv')
 
 def filter_data(df):
     df = df.copy()
