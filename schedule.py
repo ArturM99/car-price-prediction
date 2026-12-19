@@ -6,7 +6,7 @@ import dill
 
 sched = BlockingScheduler(timezone=tzlocal.get_localzone_name())
 
-df = pd.read_csv('Model/data/homework.csv')
+df = pd.read_csv('Model/data/car_listings.csv')
 
 with open('Model/cars_pipe.pkl', 'rb') as file:
     model = dill.load(file)
