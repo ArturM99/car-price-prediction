@@ -15,12 +15,14 @@ The service predicts the **price category** of a used car (`price_category`) bas
 ├── Model/
 │   ├── pipeline.py          # training and best-model selection
 │   ├── cars_pipe.pkl        # trained model (created by pipeline.py)
-│   └── Data/
+│   └── data/
 │       └── car_listings.csv     # source data (not included in the repo, see below)
 └── requirements.txt
 ```
 
 ## Installation
+
+**Python 3.11** is required to use the included `cars_pipe.pkl`: the model stores custom functions that only load on the Python version it was trained with. On another version, retrain the model first.
 
 ```
 python -m venv venv
@@ -45,21 +47,25 @@ tzlocal
 
 ## Data
 
-The `Model/Data/car_listings.csv` file is not included in the repo (too large for git). Place a dataset of used-car listings in this folder before training the model. Expected columns: `id`, `url`, `region`, `region_url`, `price`, `year`, `manufacturer`, `model`, `fuel`, `odometer`, `transmission`, `title_status`, `image_url`, `description`, `state`, `lat`, `long`, `posting_date`, `price_category` (target variable).
+The `Model/data/car_listings.csv` file is not included in the repo (too large for git). Place a dataset of used-car listings in this folder before training the model. Expected columns: `id`, `url`, `region`, `region_url`, `price`, `year`, `manufacturer`, `model`, `fuel`, `odometer`, `transmission`, `title_status`, `image_url`, `description`, `state`, `lat`, `long`, `posting_date`, `price_category` (target variable).
 
 ## Training the model
 
 ```
-python Model/pipeline.py
+cd Model
+python pipeline.py
+cd ..
 ```
 
 The script:
 
-1. Reads `Model/Data/car_listings.csv`.
+1. Reads `Model/data/car_listings.csv`.
 2. Prepares features: drops uninformative columns (`id`, `url`, `region`, `image_url`, `description`, etc.), clips outliers in the manufacture year (interquartile range method), adds derived features `short_model` (first word of the model name) and `age_category` (new/mid/old).
 3. Encodes categorical features via `OneHotEncoder`, scales numerical ones via `StandardScaler`.
 4. Compares three models — `LogisticRegression`, `RandomForestClassifier`, `SVC` — via 4-fold cross-validation and picks the best one by accuracy.
 5. Trains the best model on the full dataset and saves it together with metadata to `cars_pipe.pkl` (via `dill`, to preserve custom preprocessing functions).
+
+**Result:** the best model is `SVC`, with a mean accuracy of **0.7871** in 4-fold cross-validation.
 
 ## Running the API
 
