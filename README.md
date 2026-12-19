@@ -45,7 +45,7 @@ tzlocal
 
 ## Данные
 
-Файл `Model/Data/homework.csv` в репозиторий не включён (слишком большой для git). Положите датасет с объявлениями о продаже автомобилей в эту папку перед обучением модели. Ожидаемые колонки: `id`, `url`, `region`, `region_url`, `price`, `year`, `manufacturer`, `model`, `fuel`, `odometer`, `transmission`, `title_status`, `image_url`, `description`, `state`, `lat`, `long`, `posting_date`, `price_category` (целевая переменная).
+Файл `Model/Data/car_listings.csv` в репозиторий не включён (слишком большой для git). Положите датасет с объявлениями о продаже автомобилей в эту папку перед обучением модели. Ожидаемые колонки: `id`, `url`, `region`, `region_url`, `price`, `year`, `manufacturer`, `model`, `fuel`, `odometer`, `transmission`, `title_status`, `image_url`, `description`, `state`, `lat`, `long`, `posting_date`, `price_category` (целевая переменная).
 
 ## Обучение модели
 
@@ -55,7 +55,7 @@ python Model/pipeline.py
 
 Скрипт:
 
-1. Читает `Model/Data/homework.csv`.
+1. Читает `Model/Data/car_listings.csv`.
 2. Готовит признаки: убирает неинформативные колонки (`id`, `url`, `region`, `image_url`, `description` и т.д.), обрезает выбросы по году выпуска (метод межквартильного размаха), добавляет производные признаки `short_model` (первое слово из названия модели) и `age_category` (новая/средняя/старая).
 3. Кодирует категориальные признаки через `OneHotEncoder`, числовые масштабирует через `StandardScaler`.
 4. Перебирает три модели — `LogisticRegression`, `RandomForestClassifier`, `SVC` — через 4-фолдовую кросс-валидацию и выбирает лучшую по accuracy.
