@@ -15,12 +15,14 @@
 ├── Model/
 │   ├── pipeline.py          # обучение и выбор лучшей модели
 │   ├── cars_pipe.pkl        # обученная модель (создаётся pipeline.py)
-│   └── Data/
+│   └── data/
 │       └── car_listings.csv     # исходные данные (не входит в репозиторий, см. ниже)
 └── requirements.txt
 ```
 
 ## Установка
+
+Для готового `cars_pipe.pkl` нужен **Python 3.11**: в модели сохранены собственные функции, которые загружаются только на той версии Python, на которой она обучена. На другой версии сначала переобучите модель.
 
 ```bash
 python -m venv venv
@@ -45,21 +47,25 @@ tzlocal
 
 ## Данные
 
-Файл `Model/Data/car_listings.csv` в репозиторий не включён (слишком большой для git). Положите датасет с объявлениями о продаже автомобилей в эту папку перед обучением модели. Ожидаемые колонки: `id`, `url`, `region`, `region_url`, `price`, `year`, `manufacturer`, `model`, `fuel`, `odometer`, `transmission`, `title_status`, `image_url`, `description`, `state`, `lat`, `long`, `posting_date`, `price_category` (целевая переменная).
+Файл `Model/data/car_listings.csv` в репозиторий не включён (слишком большой для git). Положите датасет с объявлениями о продаже автомобилей в эту папку перед обучением модели. Ожидаемые колонки: `id`, `url`, `region`, `region_url`, `price`, `year`, `manufacturer`, `model`, `fuel`, `odometer`, `transmission`, `title_status`, `image_url`, `description`, `state`, `lat`, `long`, `posting_date`, `price_category` (целевая переменная).
 
 ## Обучение модели
 
 ```bash
-python Model/pipeline.py
+cd Model
+python pipeline.py
+cd ..
 ```
 
 Скрипт:
 
-1. Читает `Model/Data/car_listings.csv`.
+1. Читает `Model/data/car_listings.csv`.
 2. Готовит признаки: убирает неинформативные колонки (`id`, `url`, `region`, `image_url`, `description` и т.д.), обрезает выбросы по году выпуска (метод межквартильного размаха), добавляет производные признаки `short_model` (первое слово из названия модели) и `age_category` (новая/средняя/старая).
 3. Кодирует категориальные признаки через `OneHotEncoder`, числовые масштабирует через `StandardScaler`.
 4. Перебирает три модели — `LogisticRegression`, `RandomForestClassifier`, `SVC` — через 4-фолдовую кросс-валидацию и выбирает лучшую по accuracy.
 5. Обучает лучшую модель на всех данных и сохраняет вместе с метаданными в `cars_pipe.pkl` (через `dill`, чтобы сохранить кастомные функции препроцессинга).
+
+**Результат:** лучшая модель — `SVC`, средняя accuracy на 4-фолдовой кросс-валидации — **0.7871**.
 
 ## Запуск API
 
