@@ -45,7 +45,7 @@ tzlocal
 
 ## Data
 
-The `Model/Data/homework.csv` file is not included in the repo (too large for git). Place a dataset of used-car listings in this folder before training the model. Expected columns: `id`, `url`, `region`, `region_url`, `price`, `year`, `manufacturer`, `model`, `fuel`, `odometer`, `transmission`, `title_status`, `image_url`, `description`, `state`, `lat`, `long`, `posting_date`, `price_category` (target variable).
+The `Model/Data/car_listings.csv` file is not included in the repo (too large for git). Place a dataset of used-car listings in this folder before training the model. Expected columns: `id`, `url`, `region`, `region_url`, `price`, `year`, `manufacturer`, `model`, `fuel`, `odometer`, `transmission`, `title_status`, `image_url`, `description`, `state`, `lat`, `long`, `posting_date`, `price_category` (target variable).
 
 ## Training the model
 
@@ -55,7 +55,7 @@ python Model/pipeline.py
 
 The script:
 
-1. Reads `Model/Data/homework.csv`.
+1. Reads `Model/Data/car_listings.csv`.
 2. Prepares features: drops uninformative columns (`id`, `url`, `region`, `image_url`, `description`, etc.), clips outliers in the manufacture year (interquartile range method), adds derived features `short_model` (first word of the model name) and `age_category` (new/mid/old).
 3. Encodes categorical features via `OneHotEncoder`, scales numerical ones via `StandardScaler`.
 4. Compares three models — `LogisticRegression`, `RandomForestClassifier`, `SVC` — via 4-fold cross-validation and picks the best one by accuracy.
